@@ -4,9 +4,9 @@
   "description": "Syntax highlighting for RegExp-Assemble files",
   "version": "0.0.1",
   "repository": {
-		"type": "git",
-		"url": "https://github.com/coreruleset/regexp-assemble-syntax"
-	},
+    "type": "git",
+    "url": "https://github.com/coreruleset/regexp-assemble-syntax"
+  },
   "publisher": "coreruleset",
   "license": "Apache-2.0",
   "engines": {
@@ -15,7 +15,7 @@
   },
   "scripts": {
     "build": "node -e \"const y=require('js-yaml'),fs=require('fs');fs.writeFileSync('syntaxes/ra.tmLanguage.json',JSON.stringify(y.load(fs.readFileSync('syntaxes/ra.tmLanguage.yaml','utf8')),null,2)+'\\n')\"",
-    "test":"node ./test/runTest.js",
+    "test": "node ./test/runTest.js",
     "test:grammar": "node ./test/runTest.js grammar.test.js",
     "test:extension": "node ./test/runTest.js extension.test.js"
   },
@@ -46,6 +46,7 @@
   },
   "devDependencies": {
     "@vscode/test-electron": "^2.5.0",
+    "@vscode/vsce": "4.1.1",
     "chai": "^4.5.0",
     "js-yaml": "^4.1.0",
     "mocha": "^11.7.0",

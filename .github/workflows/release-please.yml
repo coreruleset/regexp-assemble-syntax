@@ -84,12 +84,17 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      - name: Package and upload extension
+      # Packaging runs third-party code, so it gets no token; vsce comes
+      # from the lockfile.
+      - name: Package extension
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          npm ci --ignore-scripts
+          npx --no-install vsce package --no-dependencies --out "regexp-assemble-syntax-${TAG#v}.vsix"
+
+      - name: Upload extension to release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
-        run: |
-          vsix="regexp-assemble-syntax-${TAG#v}.vsix"
-          # No runtime dependencies, so skip npm ci.
-          npx --yes @vscode/vsce@4.1.1 package --no-dependencies --out "${vsix}"
-          gh release upload "${TAG}" "${vsix}"
+        run: gh release upload "${TAG}" "regexp-assemble-syntax-${TAG#v}.vsix"
