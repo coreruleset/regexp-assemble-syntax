@@ -108,11 +108,11 @@ jobs:
   marketplace:
     needs: [release-please, vsix]
     runs-on: ubuntu-latest
-    # The Marketplace trusted publishing policy only accepts this environment.
+    # The Marketplace and Open VSX trusted publishing policies only accept this environment.
     environment: marketplace
     permissions:
       contents: read
-      id-token: write # OIDC token for Marketplace trusted publishing
+      id-token: write # OIDC token for trusted publishing
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -136,3 +136,8 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npx --no-install vsce publish --oidc --skip-duplicate --packagePath "regexp-assemble-syntax-${TAG#v}.vsix"
+
+      - name: Publish to Open VSX
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: npx --no-install ovsx publish --trusted-publishing --skip-duplicate --packagePath "regexp-assemble-syntax-${TAG#v}.vsix"
