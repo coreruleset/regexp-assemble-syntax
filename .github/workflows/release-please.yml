@@ -98,3 +98,33 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: gh release upload "${TAG}" "regexp-assemble-syntax-${TAG#v}.vsix"
+
+  marketplace:
+    needs: [release-please, vsix]
+    runs-on: ubuntu-latest
+    # The Marketplace trusted publishing policy only accepts this environment.
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write # OIDC token for Marketplace trusted publishing
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # Publishes the exact .vsix attached to the release.
+      - name: Publish to Marketplace
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag_name }}
+        run: |
+          npm ci --ignore-scripts
+          gh release download "${TAG}" --pattern "regexp-assemble-syntax-${TAG#v}.vsix"
+          npx --no-install vsce publish --oidc --skip-duplicate --packagePath "regexp-assemble-syntax-${TAG#v}.vsix"

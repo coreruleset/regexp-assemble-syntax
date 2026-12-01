@@ -12,7 +12,7 @@ Edit `syntaxes/ra.tmLanguage.yaml`, then run `npm run build` to regenerate `synt
 
 ## Installation
 
-Download the `.vsix` file from the [latest release](https://github.com/coreruleset/regexp-assemble-syntax/releases/latest) and install it:
+Install [RegExp-Assemble Syntax](https://marketplace.visualstudio.com/items?itemName=OWASPCRS.regexp-assemble-syntax) from the Visual Studio Marketplace, or download the `.vsix` file from the [latest release](https://github.com/coreruleset/regexp-assemble-syntax/releases/latest) and install it:
 
 ```
 code --install-extension regexp-assemble-syntax-<version>.vsix
@@ -20,5 +20,5 @@ code --install-extension regexp-assemble-syntax-<version>.vsix
 
 ## Releases
 
-Releases are cut by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/) on `main`: `fix:` and `feat:` commits open a release PR, and merging it tags the release and attaches the packaged `.vsix`.
+Releases are cut by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/) on `main`: `fix:` and `feat:` commits open a release PR, and merging it tags the release, attaches the packaged `.vsix` and publishes it to the Marketplace.
 
