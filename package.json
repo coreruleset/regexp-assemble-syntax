@@ -7,7 +7,8 @@
     "type": "git",
     "url": "https://github.com/coreruleset/regexp-assemble-syntax"
   },
-  "publisher": "coreruleset",
+  "publisher": "OWASPCRS",
+  "icon": "images/icon.png",
   "license": "Apache-2.0",
   "engines": {
     "vscode": "^1.72.0",
