@@ -93,6 +93,12 @@ jobs:
           npm ci --ignore-scripts
           npx --no-install vsce package --no-dependencies --out "regexp-assemble-syntax-${TAG#v}.vsix"
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: vsix
+          path: "*.vsix"
+          if-no-files-found: error
+
       - name: Upload extension to release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -119,12 +125,14 @@ jobs:
           node-version: 24
           package-manager-cache: false
 
-      # Publishes the exact .vsix attached to the release.
+      # Publishes the .vsix built by the vsix job, not the mutable release asset.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: vsix
+
       - name: Publish to Marketplace
         env:
-          GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: |
           npm ci --ignore-scripts
-          gh release download "${TAG}" --pattern "regexp-assemble-syntax-${TAG#v}.vsix"
           npx --no-install vsce publish --oidc --skip-duplicate --packagePath "regexp-assemble-syntax-${TAG#v}.vsix"
