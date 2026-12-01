@@ -8,6 +8,7 @@
 		"url": "https://github.com/coreruleset/regexp-assemble-syntax"
 	},
   "publisher": "coreruleset",
+  "license": "Apache-2.0",
   "engines": {
     "vscode": "^1.72.0",
     "node": ">=24 <25"

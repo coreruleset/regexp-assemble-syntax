@@ -12,11 +12,13 @@ Edit `syntaxes/ra.tmLanguage.yaml`, then run `npm run build` to regenerate `synt
 
 ## Installation
 
-Clone the repository to the `~/.vscode/extensions` folder.
+Download the `.vsix` file from the [latest release](https://github.com/coreruleset/regexp-assemble-syntax/releases/latest) and install it:
 
 ```
-git clone https://github.com/coreruleset/regexp-assemble-syntax ~/.vscode/extensions/coreruleset.regexp-assemble-syntax-0.0.1/
+code --install-extension regexp-assemble-syntax-<version>.vsix
 ```
 
-Then reload VSCode: <kbd>Ctrl</kbd> + <kbd>SHIFT</kbd> + <kbd>P</kbd>, "Reload Window", <kbd>Enter</kbd>.
+## Releases
+
+Releases are cut by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/) on `main`: `fix:` and `feat:` commits open a release PR, and merging it tags the release and attaches the packaged `.vsix`.
 
