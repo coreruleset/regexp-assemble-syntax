@@ -1,214 +1,350 @@
 {
   "name": "RegExp-Assemble",
+  "scopeName": "source.ra",
   "patterns": [
     {
-      "include": "#comments"
+      "include": "#comment"
     },
     {
-      "include": "#block"
+      "include": "#flags"
+    },
+    {
+      "include": "#prefix"
+    },
+    {
+      "include": "#suffix"
+    },
+    {
+      "include": "#cmdline"
+    },
+    {
+      "include": "#assemble"
+    },
+    {
+      "include": "#define"
+    },
+    {
+      "include": "#include_except"
+    },
+    {
+      "include": "#include"
+    },
+    {
+      "include": "#block_start"
+    },
+    {
+      "include": "#block_end"
+    },
+    {
+      "include": "#block_input"
+    },
+    {
+      "include": "#block_output"
     },
     {
       "include": "#regexp"
     }
   ],
   "repository": {
-    "comments": {
-      "patterns": [
-        {
-          "include": "#comments_line"
-        }
-      ]
-    },
-    "comments_line": {
+    "comment": {
       "name": "comment.line.ra",
-      "begin": "##![^<>=+\\^$]",
-      "end": "$\\n?"
+      "match": "^\\s*##!(?:[^\\^$+><=].*)?$"
     },
-    "block": {
-      "name": "keyword.block.ra",
-      "patterns": [
-        {
-          "include": "#block_start"
+    "flags": {
+      "match": "^\\s*(##!\\+)(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.flags"
         },
-        {
-          "include": "#block_flags"
-        },
-        {
-          "include": "#block_prefix"
-        },
-        {
-          "include": "#block_suffix"
-        },
-        {
-          "include": "#block_input"
-        },
-        {
-          "include": "#block_output"
-        },
-        {
-          "include": "#block_end"
+        "2": {
+          "patterns": [
+            {
+              "match": "[is]",
+              "name": "constant.language.flag.ra"
+            },
+            {
+              "match": "\\S",
+              "name": "invalid.illegal.flag.ra"
+            }
+          ]
         }
-      ]
+      }
     },
-    "block_start": {
-      "begin": "(##!>)",
-      "end": "$\\n?",
+    "prefix": {
+      "match": "^\\s*(##!\\^)(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.prefix"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#regexp"
+            }
+          ]
+        }
+      }
+    },
+    "suffix": {
+      "match": "^\\s*(##!\\$)(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.suffix"
+        },
+        "2": {
+          "patterns": [
+            {
+              "include": "#regexp"
+            }
+          ]
+        }
+      }
+    },
+    "cmdline": {
+      "begin": "^\\s*(##!>)\\s*(cmdline)\\s+(\\S+)",
       "beginCaptures": {
         "1": {
           "name": "keyword.block.start"
+        },
+        "2": {
+          "name": "keyword.control.directive.ra"
+        },
+        "3": {
+          "name": "constant.language.platform.ra"
+        }
+      },
+      "end": "^\\s*(##!<)",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.block.end"
         }
       },
       "patterns": [
         {
-          "include": "#directives"
+          "include": "#comment"
+        },
+        {
+          "include": "#define"
+        },
+        {
+          "include": "#include_except"
+        },
+        {
+          "include": "#include"
+        },
+        {
+          "match": "^\\s*'.*$",
+          "name": "string.quoted.single.ra"
+        },
+        {
+          "match": "(?<!\\\\)[@~]$",
+          "name": "keyword.operator.cmdline-modifier.ra"
         },
         {
           "include": "#regexp"
         }
       ]
     },
-    "block_flags": {
-      "name": "keyword.block.flags",
-      "match": "##!\\+"
-    },
-    "block_prefix": {
-      "name": "keyword.block.prefix",
-      "match": "##!\\^"
-    },
-    "block_suffix": {
-      "name": "keyword.block.suffix",
-      "match": "##!\\$"
-    },
-    "block_input": {
-      "name": "keyword.block.input",
-      "match": "##!=<"
-    },
-    "block_output": {
-      "name": "keyword.block.output",
-      "match": "##!=>"
-    },
-    "block_end": {
-      "name": "keyword.block.end",
-      "match": "##!<[^=]"
-    },
-    "directives": {
-      "patterns": [
-        {
-          "include": "#directives_assemble"
-        },
-        {
-          "include": "#directives_define"
-        },
-        {
-          "include": "#directives_include"
-        }
-      ]
-    },
-    "directives_assemble": {
-      "match": "assemble"
-    },
-    "directives_define": {
-      "match": "(?:template|define)( [\\w-]+)?",
+    "assemble": {
+      "match": "^\\s*(##!>)\\s*(assemble)\\b",
       "captures": {
         "1": {
-          "name": "variable.other.define"
+          "name": "keyword.block.start"
+        },
+        "2": {
+          "name": "keyword.control.directive.ra"
         }
       }
     },
-    "directives_include": {
-      "begin": "include\\s",
-      "end": "$\\n?"
-    },
-    "strings": {
-      "name": "string.quoted.double.ra",
-      "begin": "\"",
-      "end": "\"",
-      "patterns": [
-        {
-          "include": "#strings_escape"
+    "define": {
+      "match": "^\\s*(##!>)\\s*(define)\\s+([A-Za-z0-9_-]+)\\s+(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.start"
+        },
+        "2": {
+          "name": "keyword.control.directive.ra"
+        },
+        "3": {
+          "name": "variable.other.define"
+        },
+        "4": {
+          "patterns": [
+            {
+              "include": "#regexp"
+            }
+          ]
         }
-      ]
+      }
     },
-    "strings_escape": {
-      "name": "constant.character.escape.ra",
-      "match": "\\\\."
+    "include_except": {
+      "match": "^\\s*(##!>)\\s*(include-except)\\s+(\\S+)((?:\\s+(?!--)\\S+)*)(?:\\s+(--)\\s+(.*))?$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.start"
+        },
+        "2": {
+          "name": "keyword.control.directive.ra"
+        },
+        "3": {
+          "name": "string.unquoted.filename.ra"
+        },
+        "4": {
+          "name": "string.unquoted.filename.ra"
+        },
+        "5": {
+          "name": "keyword.operator.replacement.ra"
+        },
+        "6": {
+          "name": "string.unquoted.replacement.ra"
+        }
+      }
+    },
+    "include": {
+      "match": "^\\s*(##!>)\\s*(include)\\s+(\\S+)(?:\\s+(--)\\s+(.*))?$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.start"
+        },
+        "2": {
+          "name": "keyword.control.directive.ra"
+        },
+        "3": {
+          "name": "string.unquoted.filename.ra"
+        },
+        "4": {
+          "name": "keyword.operator.replacement.ra"
+        },
+        "5": {
+          "name": "string.unquoted.replacement.ra"
+        }
+      }
+    },
+    "block_start": {
+      "match": "^\\s*(##!>)",
+      "captures": {
+        "1": {
+          "name": "keyword.block.start"
+        }
+      }
+    },
+    "block_end": {
+      "match": "^\\s*(##!<)",
+      "captures": {
+        "1": {
+          "name": "keyword.block.end"
+        }
+      }
+    },
+    "block_input": {
+      "match": "^\\s*(##!=<)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.input"
+        },
+        "2": {
+          "name": "entity.name.label.ra"
+        }
+      }
+    },
+    "block_output": {
+      "match": "^\\s*(##!=>)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.block.output"
+        },
+        "2": {
+          "name": "entity.name.label.ra"
+        }
+      }
     },
     "regexp": {
       "patterns": [
+        {
+          "include": "#define_reference"
+        },
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#set"
+        },
+        {
+          "match": "\\(\\?[imsU-]+\\)",
+          "name": "constant.other.assertion.regexp"
+        },
+        {
+          "include": "#group"
+        },
         {
           "match": "\\|",
           "name": "keyword.operator.regexp"
         },
         {
-          "match": "(?<!(?<!\\\\)\\\\)[bBAZzG^$]\"",
+          "match": "[\\^$]",
           "name": "keyword.control.anchors.regexp"
         },
         {
-          "include": "#regexp_character_class"
-        },
-        {
-          "include": "#regexp_character_class"
-        },
-        {
-          "match": "(?<!(?<!\\\\)\\\\)\\[.*?(?<!(?<!\\\\)\\\\)\\]",
-          "name": "keyword.control.set.regexp",
-          "patterns": [
-            {
-              "include": "#regexp_character_class"
-            },
-            {
-              "include": "#regexp_character_class"
-            },
-            {
-              "match": ".-[^\\]]",
-              "name": "constant.other.range.regexp"
-            },
-            {
-              "match": ".&&.",
-              "name": "keyword.operator.intersection.regexp"
-            }
-          ]
-        },
-        {
-          "match": "(?<!(?<!\\\\)\\\\)\\((?:[^)(]+|(?<!(?<!\\\\)\\\\)\\((?:[^)(]+|(?<!(?<!\\\\)\\\\)\\([^)(]*(?<!(?<!\\\\)\\\\)\\)|(?<!(?<!\\\\)\\\\)\\((?<!(?<!\\\\)\\\\)\\([^)(]*(?<!(?<!\\\\)\\\\)\\)(?<!(?<!\\\\)\\\\)\\))*(?<!(?<!\\\\)\\\\)\\))*(?<!(?<!\\\\)\\\\)\\)",
-          "name": "string.regexp.group",
-          "patterns": [
-            {
-              "include": "source.regexp"
-            },
-            {
-              "match": "(?<=\\()\\?(<[=!]|>|=|:|!)",
-              "name": "constant.other.assertion.regexp"
-            },
-            {
-              "match": "(?<=\\()\\?#",
-              "name": "comment.line.number-sign.regexp"
-            }
-          ]
-        },
-        {
-          "match": "\\\\(\\n\\d+|k\\w+|(?<!\\|)g\\w+)",
-          "name": "keyword.other.backref-and-recursion.regexp"
-        },
-        {
-          "match": "(?<!(?<!\\\\)\\\\)\\\\([tvnrbfae]|[0-8]{3}|x\\H\\H\\{7\\H{7}\\}|x\\H\\H|c\\d+|C-\\d+|M-\\d+|M-\\\\C-\\d+)",
-          "name": "constant.character.escape.regexp"
-        },
-        {
-          "match": "((?<!(?<!\\\\)\\\\|\\()[?*+][?+]?)|\\{\\d*,\\d*\\}",
+          "match": "(?:[?*+]|\\{\\d+(?:,\\d*)?\\})\\??",
           "name": "keyword.operator.quantifier.regexp"
         }
       ]
     },
-    "regexp_character_class": {
-      "match": "(?<!(?<!\\\\)\\\\)\\\\[wWsSdDhH]",
-      "name": "keyword.control.character-class.regexp"
+    "define_reference": {
+      "match": "\\{\\{[A-Za-z0-9_-]+\\}\\}",
+      "name": "variable.other.define"
     },
-    "regexp_escaped_char": {
-      "comment": "escaped character",
-      "match": "\\\\.",
-      "name": "constant.character.escape.regexp"
+    "escape": {
+      "patterns": [
+        {
+          "match": "\\\\[bBAzZG]",
+          "name": "keyword.control.anchors.regexp"
+        },
+        {
+          "match": "\\\\[wWsSdDhH]",
+          "name": "keyword.control.character-class.regexp"
+        },
+        {
+          "match": "\\\\(?:x\\h{2}|x\\{\\h+\\}|[0-7]{3}|.)",
+          "name": "constant.character.escape.regexp"
+        }
+      ]
+    },
+    "set": {
+      "name": "keyword.control.set.regexp",
+      "begin": "\\[\\^?",
+      "end": "\\]|$",
+      "patterns": [
+        {
+          "match": "\\[:\\^?[a-z]+:\\]",
+          "name": "constant.other.posix-class.regexp"
+        },
+        {
+          "include": "#define_reference"
+        },
+        {
+          "match": "(?:\\\\x\\h{2}|\\\\x\\{\\h+\\}|\\\\.|[^\\\\\\]])-(?:\\\\x\\h{2}|\\\\x\\{\\h+\\}|\\\\.|[^\\\\\\]])",
+          "name": "constant.other.range.regexp"
+        },
+        {
+          "include": "#escape"
+        }
+      ]
+    },
+    "group": {
+      "name": "string.regexp.group",
+      "begin": "\\((\\?(?:[:=!>]|<[=!]|P?<\\w+>|[imsU-]+:))?",
+      "beginCaptures": {
+        "1": {
+          "name": "constant.other.assertion.regexp"
+        }
+      },
+      "end": "\\)|$",
+      "patterns": [
+        {
+          "include": "#regexp"
+        }
+      ]
     }
-  },
-  "scopeName": "source.ra"
+  }
 }
