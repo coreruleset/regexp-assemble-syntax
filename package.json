@@ -13,7 +13,8 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "test": "node ./test/runTest.js",
+    "build": "node -e \"const y=require('js-yaml'),fs=require('fs');fs.writeFileSync('syntaxes/ra.tmLanguage.json',JSON.stringify(y.load(fs.readFileSync('syntaxes/ra.tmLanguage.yaml','utf8')),null,2)+'\\n')\"",
+    "test":"node ./test/runTest.js",
     "test:grammar": "node ./test/runTest.js grammar.test.js",
     "test:extension": "node ./test/runTest.js extension.test.js"
   },
@@ -29,7 +30,6 @@
           "ra"
         ],
         "extensions": [
-          ".data",
           ".ra"
         ],
         "configuration": "./language-configuration.json"

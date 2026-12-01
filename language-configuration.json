@@ -1,11 +1,11 @@
 {
     "comments": {
-        "lineComment": "##!(?![<>=])",
+        "lineComment": "##!"
     },
     "folding": {
         "markers": {
-            "start": "^##!>",
-            "end": "^##!<"
+            "start": "^\\s*##!>\\s*(?:assemble|cmdline)\\b",
+            "end": "^\\s*##!<"
         }
     }
 }

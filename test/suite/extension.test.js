@@ -27,15 +27,4 @@ suite('Extension Host', () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
-
-  test('associates .data files with ra', async () => {
-    const { dir, file } = createTempFile('.data', '##!>');
-
-    try {
-      const document = await vscode.workspace.openTextDocument(vscode.Uri.file(file));
-      assert.strictEqual(document.languageId, 'ra');
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true });
-    }
-  });
 });
