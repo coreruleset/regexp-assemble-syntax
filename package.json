@@ -51,6 +51,7 @@
     "chai": "^4.5.0",
     "js-yaml": "^4.1.0",
     "mocha": "^11.7.0",
+    "ovsx": "1.4.0",
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.2.1"
   }
