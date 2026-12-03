@@ -1,8 +1,8 @@
 .vscode/**
 .vscode-test/**
 .gitignore
-vsc-extension-quickstart.md
 .github/**
 test/**
 renovate.json
 syntaxes/*.yaml
+.ra-corpus/**

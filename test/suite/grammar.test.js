@@ -104,6 +104,14 @@ suite('Grammar and language configuration', () => {
     [['##!^ (?i)'], '(?i)', 'constant.other.assertion.regexp'],
     [['(?:a)'], '?:', 'constant.other.assertion.regexp'],
     [['b{3}'], '{3}', 'keyword.operator.quantifier.regexp'],
+    [['##!$ )'], '##!$', 'keyword.block.suffix'],
+    [['##!$ \\b'], '\\b', 'keyword.control.anchors.regexp'],
+    [['  ##!=>'], '##!=>', 'keyword.block.output'],
+    [['##!> define ws [\\s]+'], '\\s', 'keyword.control.character-class.regexp'],
+    [['[[:alpha:]]'], '[:alpha:]', 'constant.other.posix-class.regexp'],
+    [['(?P<name>a)'], '?P<name>', 'constant.other.assertion.regexp'],
+    [['a|b'], '|', 'keyword.operator.regexp'],
+    [['##!> cmdline unix', '  ##! comment'], '##! comment', 'comment.line.ra'],
   ];
 
   for (const [lines, text, scope] of cases) {
@@ -124,6 +132,40 @@ suite('Grammar and language configuration', () => {
 
   test('does not treat a flag group as an open group', async () => {
     assert.ok(!(await scopesAt(['(?i)foo'], 'foo')).includes('string.regexp.group'));
+  });
+
+  // RA_CORPUS points at a directory of real .ra files, e.g. coreruleset's regex-assembly.
+  test('tokenizes every file in RA_CORPUS cleanly', async function () {
+    const root = process.env.RA_CORPUS;
+    if (!root) {
+      this.skip();
+    }
+
+    const grammar = await loadGrammar();
+    const files = fs.readdirSync(root, { recursive: true }).filter((file) => file.endsWith('.ra'));
+    const problems = [];
+    assert.ok(files.length > 0, `no .ra files in ${root}`);
+
+    for (const file of files) {
+      let ruleStack = vscodeTextmate.INITIAL;
+      fs.readFileSync(path.join(root, file), 'utf8').split('\n').forEach((line, index) => {
+        let tokens;
+        ({ tokens, ruleStack } = grammar.tokenizeLine(line, ruleStack));
+        const where = `${file}:${index + 1}: ${line.trim()}`;
+        if (tokens.some((token) => token.scopes.some((scope) => scope.startsWith('invalid')))) {
+          problems.push(`invalid token, ${where}`);
+        }
+        const first = tokens.find((token) => token.startIndex === line.search(/\S/));
+        if (/^\s*##!/.test(line) && first && first.scopes.length === 1) {
+          problems.push(`unscoped directive, ${where}`);
+        }
+      });
+      if (ruleStack.depth > 1) {
+        problems.push(`block still open at end of file, ${file}`);
+      }
+    }
+
+    assert.deepStrictEqual(problems, []);
   });
 
   test('tokenizes line comments', async () => {

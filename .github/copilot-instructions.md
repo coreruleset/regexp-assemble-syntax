@@ -3,7 +3,9 @@
 ## Build, test, and lint
 
 - `npm test` runs the full Extension Host suite.
-- `npm run test:grammar` runs only the grammar/tokenization tests.
+- `npm run test:grammar` runs only the grammar/tokenization tests, with plain mocha (no VS Code download).
+  Set `RA_CORPUS` to a directory of real `.ra` files (e.g. coreruleset's `regex-assembly`) to also check
+  that every file tokenizes without invalid tokens or unclosed blocks; CI does this.
 - `npm run test:extension` runs only the Extension Host language-association tests.
 - Use the VS Code Extension Host launch config in `.vscode/launch.json` and press `F5` to open the extension in a new window for manual inspection.
 
