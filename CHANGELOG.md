@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/coreruleset/regexp-assemble-syntax/compare/v0.2.0...v0.3.0) (2026-12-03)
+
+
+### Features
+
+* publish to Open VSX ([#9](https://github.com/coreruleset/regexp-assemble-syntax/issues/9)) ([bab954b](https://github.com/coreruleset/regexp-assemble-syntax/commit/bab954b516a28115edbafab6ee259899a9efdd8c))
+
 ## [0.2.0](https://github.com/coreruleset/regexp-assemble-syntax/compare/v0.1.0...v0.2.0) (2026-12-01)
 
 
