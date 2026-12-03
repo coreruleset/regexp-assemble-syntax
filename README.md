@@ -1,24 +1,61 @@
-# RegExp Assemble Syntax
+<p align="center">
+  <img src="images/icon.png" alt="CRS logo" width="96">
+</p>
 
-This is a VSCode language extension built for working with the regex-assembly (`.ra`) files used in [coreruleset](https://github.com/coreruleset/coreruleset) and processed by [crs-toolchain](https://github.com/coreruleset/crs-toolchain).
+<h1 align="center">RegExp-Assemble Syntax</h1>
 
-## Features
+<p align="center">
+  ✨ Syntax highlighting for the regex-assembly (<code>.ra</code>) files behind the <a href="https://github.com/coreruleset/coreruleset">OWASP CRS</a> rules ✨
+</p>
 
-Syntax highlighting for all regex-assembly directives (comments, flags, prefix/suffix, `assemble`, `define`, `include`, `include-except`, `cmdline` and named assemblies), `{{definition}}` references and the regular expressions themselves. See the [regex-assembly documentation](https://coreruleset.org/docs/development/regex_assembly/) for the syntax.
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=OWASPCRS.regexp-assemble-syntax"><img src="https://img.shields.io/visual-studio-marketplace/v/OWASPCRS.regexp-assemble-syntax?label=VS%20Marketplace" alt="VS Marketplace"></a>
+  <a href="https://open-vsx.org/extension/OWASPCRS/regexp-assemble-syntax"><img src="https://img.shields.io/open-vsx/v/OWASPCRS/regexp-assemble-syntax?label=Open%20VSX" alt="Open VSX"></a>
+  <a href="https://github.com/coreruleset/regexp-assemble-syntax/actions/workflows/ci.yml"><img src="https://github.com/coreruleset/regexp-assemble-syntax/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
 
-## Development
+## 🎨 Features
 
-Edit `syntaxes/ra.tmLanguage.yaml`, then run `npm run build` to regenerate `syntaxes/ra.tmLanguage.json`. The tests fail if the two differ.
+Regex-assembly files are compiled into the CRS rules' regular expressions by [crs-toolchain](https://github.com/coreruleset/crs-toolchain). This extension highlights:
 
-## Installation
+- 💬 comments (`##!`) and flags (`##!+ i`)
+- 🧩 prefixes and suffixes (`##!^`, `##!$`)
+- 🧱 blocks: `assemble`, `cmdline unix|windows`, with folding
+- 📦 `define`, `include` and `include-except` directives
+- 🏷️ named assemblies (`##!=<`, `##!=>`) and `{{definition}}` references
+- 🔍 the regular expressions themselves: groups, sets, escapes, anchors and quantifiers
 
-Install [RegExp-Assemble Syntax](https://marketplace.visualstudio.com/items?itemName=OWASPCRS.regexp-assemble-syntax) from the Visual Studio Marketplace or [Open VSX](https://open-vsx.org/extension/OWASPCRS/regexp-assemble-syntax) (VSCodium and other VS Code forks), or download the `.vsix` file from the [latest release](https://github.com/coreruleset/regexp-assemble-syntax/releases/latest) and install it:
+```
+##! Matches SQL sleep/benchmark calls
+##!+ i
+##!> define keyword (?:select|insert)\s+
+
+##!> assemble
+  {{keyword}}benchmark
+  {{keyword}}sleep
+##!<
+```
+
+See the [regex-assembly documentation](https://coreruleset.org/docs/development/regex_assembly/) for the full syntax.
+
+## 🚀 Installation
+
+Install **RegExp-Assemble Syntax** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=OWASPCRS.regexp-assemble-syntax) or [Open VSX](https://open-vsx.org/extension/OWASPCRS/regexp-assemble-syntax) (VSCodium and other VS Code forks).
+
+Or download the `.vsix` from the [latest release](https://github.com/coreruleset/regexp-assemble-syntax/releases/latest) and install it:
 
 ```
 code --install-extension regexp-assemble-syntax-<version>.vsix
 ```
 
-## Releases
+## 🛠️ Development
+
+Edit `syntaxes/ra.tmLanguage.yaml`, then run `npm run build` to regenerate `syntaxes/ra.tmLanguage.json`. The tests fail if the two differ.
+
+## 📦 Releases
 
 Releases are cut by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/) on `main`: `fix:` and `feat:` commits open a release PR, and merging it tags the release, attaches the packaged `.vsix` and publishes it to the Marketplace and Open VSX.
 
+---
+
+<p align="center">Made with 🛡️ by the <a href="https://coreruleset.org">OWASP CRS</a> team</p>
