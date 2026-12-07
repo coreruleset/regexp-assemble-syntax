@@ -46,7 +46,7 @@
     ]
   },
   "devDependencies": {
-    "@vscode/test-electron": "^2.5.0",
+    "@vscode/test-electron": "^3.0.0",
     "@vscode/vsce": "4.1.1",
     "chai": "^4.5.0",
     "js-yaml": "^4.1.0",
