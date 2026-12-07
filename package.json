@@ -46,13 +46,13 @@
     ]
   },
   "devDependencies": {
-    "@vscode/test-electron": "^2.5.0",
+    "@vscode/test-electron": "2.5.2",
     "@vscode/vsce": "4.1.1",
-    "chai": "^4.5.0",
-    "js-yaml": "^4.1.0",
-    "mocha": "^11.7.0",
+    "chai": "4.5.0",
+    "js-yaml": "4.3.2",
+    "mocha": "11.7.5",
     "ovsx": "1.4.0",
-    "vscode-oniguruma": "^2.0.1",
-    "vscode-textmate": "^9.2.1"
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
   }
 }
