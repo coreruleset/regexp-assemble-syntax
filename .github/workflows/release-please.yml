@@ -49,7 +49,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         if: inputs.dry-run == true
         with:
-          node-version: 24
+          node-version: 26
           package-manager-cache: false
 
       - name: Preview release PR
@@ -81,7 +81,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: 26
           package-manager-cache: false
 
       # Packaging runs third-party code, so it gets no token; vsce comes
@@ -122,7 +122,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version: 26
           package-manager-cache: false
 
       # Publishes the .vsix built by the vsix job, not the mutable release asset.
